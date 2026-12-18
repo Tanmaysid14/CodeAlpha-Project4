@@ -1,0 +1,258 @@
+/* ---------- Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #312e81, #0f172a 70%);
+  color: #e2e8f0;
+}
+
+.player {
+  width: 100%;
+  max-width: 400px;
+  padding: 1.5rem;
+  border: 1px solid #334155;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Cover and song info ---------- */
+.cover {
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c1, #6366f1), var(--c2, #ec4899));
+  font-size: 4rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.4s, background 0.4s;
+}
+
+.player.playing .cover {
+  animation: spin 12s linear infinite;
+}
+
+.info {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.info h1 {
+  font-size: 1.4rem;
+}
+
+.info p {
+  color: #94a3b8;
+}
+
+/* ---------- Sliders ---------- */
+input[type="range"] {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #38bdf8 var(--fill, 0%), #334155 var(--fill, 0%));
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.progress,
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progress span {
+  min-width: 2.6rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress span:first-child {
+  text-align: right;
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.icon {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: #1e293b;
+  font-size: 1.2rem;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.icon:hover {
+  background: #334155;
+  transform: scale(1.08);
+}
+
+.icon.small {
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
+  background: transparent;
+  color: #94a3b8;
+}
+
+.icon.small[aria-pressed="true"] {
+  color: #38bdf8;
+}
+
+.icon.play {
+  width: 62px;
+  height: 62px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 1.5rem;
+}
+
+.icon.play:hover {
+  background: #7dd3fc;
+}
+
+.autoplay {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* ---------- Playlist ---------- */
+h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+  color: #94a3b8;
+}
+
+.playlist {
+  list-style: none;
+}
+
+.playlist button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.playlist button:hover {
+  background: #1e293b;
+}
+
+.playlist .active button {
+  background: #1e293b;
+  color: #38bdf8;
+}
+
+.track-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-text strong,
+.track-text small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-text small {
+  color: #94a3b8;
+}
+
+.track-time {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: #64748b;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 380px) {
+  .player {
+    padding: 1rem;
+  }
+
+  .controls {
+    gap: 0.25rem;
+  }
+
+  .cover {
+    width: 140px;
+    height: 140px;
+  }
+}

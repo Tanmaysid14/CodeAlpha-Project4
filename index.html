@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player | CodeAlpha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="player">
+    <div class="cover" id="cover" aria-hidden="true">&#9835;</div>
+
+    <div class="info">
+      <h1 id="title">Song title</h1>
+      <p id="artist">Artist</p>
+    </div>
+
+    <div class="progress">
+      <span id="current">0:00</span>
+      <input type="range" id="progress" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="icon small" id="shuffle" aria-label="Shuffle" aria-pressed="false" title="Shuffle">&#8644;</button>
+      <button type="button" class="icon" id="prev" aria-label="Previous song">&#9198;&#xFE0E;</button>
+      <button type="button" class="icon play" id="play" aria-label="Play">&#9654;&#xFE0E;</button>
+      <button type="button" class="icon" id="next" aria-label="Next song">&#9197;&#xFE0E;</button>
+      <button type="button" class="icon small" id="repeat" aria-label="Repeat song" aria-pressed="false" title="Repeat">&#8635;</button>
+    </div>
+
+    <div class="volume">
+      <button type="button" class="icon small" id="mute" aria-label="Mute">&#128266;&#xFE0E;</button>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+    </div>
+
+    <label class="autoplay">
+      <input type="checkbox" id="autoplay" checked>
+      Autoplay next song
+    </label>
+
+    <h2>Playlist</h2>
+    <ul class="playlist" id="playlist"></ul>
+
+    <p class="hint">Keyboard: Space play or pause, arrows change song or volume, M mute</p>
+  </main>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
